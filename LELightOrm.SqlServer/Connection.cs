@@ -100,6 +100,74 @@ namespace LELightOrm.SqlServer
             }
         }
 
+        public T? GetById<T>(object id) where T : new()
+        {
+            var metadata = MetadataBuilder.GetMetadata(typeof(T));
+            var sql = SqlBuilder.GetSelectByIdQuery(metadata);
+
+            using (var command = new SqlCommand(sql, _connection))
+            {
+                command.Parameters.AddWithValue($"@{metadata.PrimaryKey.PropertyInfo.Name}", id);
+
+                if (_connection.State != ConnectionState.Open)
+                {
+                    _connection.Open();
+                }
+
+                using (var reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        var entity = new T();
+
+                        foreach (var col in metadata.Columns)
+                        {
+                            if (!reader.IsDBNull(reader.GetOrdinal(col.ColumnName)))
+                            {
+                                var val = reader[col.ColumnName];
+                                col.PropertyInfo.SetValue(entity, val);
+                            }
+                        }
+                        return entity;
+                    }
+                }
+            }
+            return default;
+        }
+
+        public List<T> GetAll<T>() where T : new()
+        {
+            var metadata = MetadataBuilder.GetMetadata(typeof(T));
+            var sql = SqlBuilder.GetSelectAllQuery(metadata);
+            var list = new List<T>();
+
+            using (var command = new SqlCommand(sql, _connection))
+            {
+                if(_connection.State != ConnectionState.Open)
+                {
+                    _connection.Open();
+                }
+
+                using (var reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var entity = new T();
+                        foreach(var col in metadata.Columns)
+                        {
+                            if (!reader.IsDBNull(reader.GetOrdinal(col.ColumnName)))
+                            {
+                                var val = reader[col.ColumnName];
+                                col.PropertyInfo.SetValue(entity, val);
+                            }
+                        }
+                        list.Add(entity);
+                    }
+                }
+            }
+            return list;
+        }
+
         public void Dispose()
         {
             if (_connection != null)

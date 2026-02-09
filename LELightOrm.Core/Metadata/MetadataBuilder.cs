@@ -9,14 +9,14 @@ namespace LELightOrm.Core.Metadata
         public static TableMetadata GetMetadata(Type entityType)
         {
             var tableAttr = entityType.GetCustomAttribute<TableAttribute>();
-            if( tableAttr != null )
+            if( tableAttr == null )
             {
                 throw new Exception($"Class: {entityType.Name} does not have the [Table] Attribute");
             }
             var TableMetadata = new TableMetadata
             {
                 EntityType = entityType,
-                TableName = entityType.Name,
+                TableName = tableAttr.Name,
                 Columns = new List<ColumnMetadata>()
             };
 
@@ -35,7 +35,7 @@ namespace LELightOrm.Core.Metadata
 
             var pk = TableMetadata.Columns.FirstOrDefault(column => column.IsPrimaryKey);
 
-            if ( pk != null )
+            if ( pk == null )
             {
                 throw new InvalidOperationException($"The table {TableMetadata.TableName} does not have a [PrimaryKey] defined.");
             }
