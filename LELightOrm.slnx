@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LELightOrm.Abstractions/LELightOrm.Abstractions.csproj" />
+  <Project Path="LELightOrm.Core/LELightOrm.Core.csproj" />
+  <Project Path="LELightOrm.Playground/LELightOrm.Playground.csproj" />
+  <Project Path="LELightOrm.SqlServer/LELightOrm.SqlServer.csproj" />
+</Solution>
