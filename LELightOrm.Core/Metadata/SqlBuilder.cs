@@ -22,6 +22,11 @@ namespace LELightOrm.Core.Metadata
             return $"SELECT {columns} FROM [{table.TableName}]";
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="table"></param>
+        /// <returns></returns>
         public static string GetSelectByIdQuery(TableMetadata table)
         {
             var baseQuery = GetSelectAllQuery(table);

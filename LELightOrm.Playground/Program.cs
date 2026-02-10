@@ -11,9 +11,6 @@ namespace LELightOrm.Playground
             SetUpDatabase();
 
             RunOrmTest();
-
-
-
         }
 
         static void SetUpDatabase()
@@ -85,7 +82,7 @@ namespace LELightOrm.Playground
                     var employee = db.GetById<Person>(idToPromote);
                     if(employee != null)
                     {
-                        Console.WriteLine($"Actual employee: Name: {employee.Name}, Salary: {employee.Salary}");
+                        Console.WriteLine($"Actual employee: Name: {employee.Name}, Salary: {employee.Salary} Anual Salary: {employee.AnualSalary}");
 
                         employee.Name += " (lead)";
                         employee.Salary += 5000;
@@ -93,7 +90,7 @@ namespace LELightOrm.Playground
                         db.Update(employee);
 
                         var updatedEmployee = db.GetById<Person>(idToPromote);
-                        Console.WriteLine($"Promoted employee. Name: {updatedEmployee.Name} Salary: {updatedEmployee.Salary}");
+                        Console.WriteLine($"Promoted employee. Name: {updatedEmployee.Name} Salary: {updatedEmployee.Salary} Anual Salary: {updatedEmployee.AnualSalary}");
                     }
 
                     var idFired = employees[3].Id;

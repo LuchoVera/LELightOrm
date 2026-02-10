@@ -12,5 +12,8 @@ namespace LELightOrm.Playground
         [MaxLength(50)]
         public string Name { get; set; }
         public decimal Salary { get; set; }
+
+        [Ignore]
+        public decimal AnualSalary => Salary * 12;
     }
 }
